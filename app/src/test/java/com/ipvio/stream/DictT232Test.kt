@@ -46,6 +46,12 @@ class DictT232Test {
         assertEquals("days", I18nCore.translate("Tage", en))
         // No column for the other languages yet: they show the English text, not the German key
         assertEquals("Category", I18nCore.translate("Kategorie", nl))
+        // Error of a portal without channels, with the reason appended in brackets (the Stalker notes are English since T-232)
+        assertEquals(
+            "The portal returned no channels (no connection). Check the MAC address and subscription with your provider.",
+            I18nCore.translate("Das Portal hat keine Sender geliefert (no connection). MAC-Adresse und Abo beim Anbieter prüfen.", en)
+        )
+        assertEquals("Invalid response", I18nCore.translate("Antwort ungültig", en))
         // German is never translated
         assertEquals("Kategorie", I18nCore.translate("Kategorie", 0))
     }

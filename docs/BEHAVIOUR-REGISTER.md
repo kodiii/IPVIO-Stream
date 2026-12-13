@@ -2167,7 +2167,7 @@ Numbered B-070 because B-046 to B-063 are used on the open playlist branches.
 
 ### B-252 Texts without a row are English in the English UI, and a check finds new ones (T-232)
 
-- Expected: in the English UI no screen shows German text. The 21 texts found for issue #284 (catch-up page, layout hints, Genres & categories hints, end-time hints, "Account" group, "Category" dropdown, "As before (per tab)" and others, see `docs/tasks/T-232-untranslated-texts.md`) show their English rows. The German UI is unchanged. Other languages show the English text until translated. `.claude/scripts/untranslated-check.py` reports 0 findings.
+- Expected: in the English UI no screen shows German text. The 23 texts found for issue #284 (catch-up page, layout hints, Genres & categories hints, end-time hints, "Account" group, "Category" dropdown, "As before (per tab)" and others, see `docs/tasks/T-232-untranslated-texts.md`) show their English rows. The German UI is unchanged. New lines of the "Continue watching" log (Settings > Diagnostics) and the Stalker notes are English in every language; lines stored earlier stay German. Other languages show the English text until translated. `.claude/scripts/untranslated-check.py` reports 0 findings.
 - How: rows in `DictT232.kt`, registered by `loadT232Texts()` in `Lang.kt`; the German key is the text of the code, unchanged.
 - Marker: `loadT232Texts()` in `app/src/main/java/com/ipvio/stream/Lang.kt`
 - Marker: `fun loadT232Texts() {` in `app/src/main/java/com/ipvio/stream/DictT232.kt`

@@ -1,6 +1,6 @@
 # T-232 – UI texts without an English row, and a check that finds them (issue #284)
 
-Branch `claude/issue-284-untranslated`. Status: implemented, device test open, three questions open (below).
+Branch `claude/issue-284-untranslated`. Status: implemented; device test open. Q1 to Q3 decided and done (13 Dec 2026: logs and diagnostics are English too).
 
 ## Goal
 
@@ -23,7 +23,7 @@ strings, and the German first argument of `t("de", "en")`.
 
 First run on `origin/dev` (72576b3): 154 raw hits. After the call filter, the join of split literals and the "covered by a longer
 row" rule: 35 hits. Hand check of all 35 (code read at each place): 21 need a row (below), 14 are not UI text and went to the
-allow-list (`.claude/scripts/untranslated-allow.txt`, each with its reason). Remaining after this task: 0 findings, 14 allow-listed.
+allow-list (`.claude/scripts/untranslated-allow.txt`, each with its reason). After the follow-up below: 0 findings, 8 allow-listed.
 
 ## Findings
 
@@ -64,7 +64,7 @@ choice, loading dialog, Google Drive backup, resume button, "Because you watched
 
 | File | Change |
 |---|---|
-| `DictT232.kt` (new) | 21 rows `German key ¦ English`, `loadT232Texts()`. Keys copied unchanged from the code. |
+| `DictT232.kt` (new) | 23 rows `German key ¦ English`, `loadT232Texts()`. Keys copied unchanged from the code. |
 | `Lang.kt` | one line: `loadT232Texts()` after `loadT224lTexts()` |
 | `.claude/scripts/untranslated-check.py` (new) | the check; exit 1 on a finding. `--all` shows allow-listed entries, `--list` prints plain lines |
 | `.claude/scripts/untranslated-allow.txt` (new) | allow-list with a reason per line |
@@ -86,18 +86,25 @@ words and cannot tell whether a row exists.
 - The new rows have English only. Turkish, Bosnian, Croatian, Serbian, Spanish, French, Italian, Dutch, Arabic, Polish, Chinese, Portuguese, Hebrew and Ukrainian fall back to English (never German) until real translations are added. Pre-release check section 2 will list these 21 texts for the translation queue.
 - Not run in CI: a CI step needs the maintainer's approval (CLAUDE.md sections 6 and 12). Proposal: add `python3 .claude/scripts/untranslated-check.py` to `build.yml` as a non-blocking warning first.
 
-## Open questions for the maintainer
+## Follow-up: logs and diagnostics in English (maintainer, 13 Dec 2026)
 
-- **Q1 Stalker error notes.** `StalkerApi.kt:88` and `:91` set the notes "no connection" and "no valid response" (German text). They end up in the diagnostics log and, appended in brackets, in the error shown when a portal returns no channels (`:254`); that composed message misses its row whenever a note is appended. Translate them (needs the notes as keys, a small code change) or leave the diagnostics log German?
-- **Q2 "Continue watching" log.** `Store.kt:661` and `:708` write German lines into the resume log shown in Settings > Diagnostics. Should that log be English, translated, or left?
-- **Q3 Subtitle search.** `SubSearchLogic.kt:125` and `:126` return German error texts ("invalid response", "nothing found"). Unverified: whether the UI shows them. If it does, they need rows; tell me and I add them.
+The three open questions were answered: logs and diagnostic texts must be English, and the subtitle error is shown text.
+
+| Place | Change |
+|---|---|
+| `StalkerApi.kt` notes ("no connection", "no valid response") | now English at the source; they feed the diagnostics log and the bracket in the "no channels" error. Nothing compares them with the old text (checked) |
+| `DictT232.kt` | row for the "no channels" error with the reason in brackets (`({0})`), so the message with an appended note is translated; row for the SubDL error "Invalid response" (shown in the subtitle search, `SubSearchLogic.kt:125`) |
+| `Store.kt` resume log | new lines are written in English ("saved", "finished", "skipped", "Resume #...: entry ... plays ..."). Lines stored by older versions stay German in the stored list and are still translated by `ResumeLog.display` through the old rows; they age out (the log keeps 25 lines) |
+| `untranslated-check.py` | no longer skips `Log.*` calls, so German log text is reported too; scan of all `Log`, `Diag.note`, `trace.add` and `ResumeLog.add` calls: no German left |
+
+Not changed: the keys of the existing rows for the old log lines (kept so old stored lines still display).
 
 ## Test results
 
-- `DictT232Test` 5/5 (kotlinc 2.0.21 from the Gradle distribution, with `I18nCore.kt` and `DictT232.kt`, JUnit 4.13.2).
+- `DictT232Test` 5/5 (also the portal error with a bracket and "Invalid response") (kotlinc 2.0.21 from the Gradle distribution, with `I18nCore.kt` and `DictT232.kt`, JUnit 4.13.2).
 - `untranslated-check.py`: tree 0 findings, 14 allow-listed; a test file with a new German `Text(...)` literal: 1 finding, exit 1; German first argument of `t("de", "en")` skipped.
 - `behaviour-check.sh`: 705 markers, 0 missing. `protected-check.sh origin/dev`: no change in protected identifiers. `ui-check.sh`: 0 over baseline. `english-check.sh origin/dev`: no German in added lines.
-- Not run: Gradle, `Lang.kt` compile (one added call), device.
+- Not run: Gradle, compile of `Lang.kt`, `Store.kt` and `StalkerApi.kt` (string changes only), device.
 
 ## Device test (maintainer)
 

@@ -32,4 +32,6 @@ Dunkler Kasten hinter der Endzeit. Aus = nur die Zahlen.¦Dark box behind the en
 Verwirft alles, was für die aktive Playlist gespeichert ist, und lädt sie neu vom Anbieter. Hilft, wenn Kategorien oder Sender fehlen. Name, Backup-Server und Sprachauswahl bleiben erhalten.¦Discards everything stored for the active playlist and loads it again from the provider. Helps when categories or channels are missing. Name, backup server and language choice are kept.
 Welche Sprachen geladen werden und welche Gruppen und Kategorien ausgeblendet sind, stellst du auf der Seite Genres & Kategorien ein.¦You set which languages are loaded and which groups and categories are hidden on the Genres & categories page.
 Wie bisher (je Tab)¦As before (per tab)
+Antwort ungültig¦Invalid response
+Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦The portal returned no channels ({0}). Check the MAC address and subscription with your provider.
 """

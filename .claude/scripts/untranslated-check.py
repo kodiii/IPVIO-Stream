@@ -86,7 +86,7 @@ def load_rows():
 EXACT, PATS = load_rows()
 # Calls whose string arguments are not shown text: parsing, matching, preferences, search keywords (T-232).
 SKIP_CALLS = {'replace', 'Regex', 'rx', 'mapOf', 'getInt', 'putInt', 'getString', 'putString', 'getBoolean', 'putBoolean',
-              'equals', 'startsWith', 'endsWith', 'contains', 'indexOf', 'if', 'when', 'SettingHit', 'Log', 'd', 'w', 'e', 'i'}
+              'equals', 'startsWith', 'endsWith', 'contains', 'indexOf', 'if', 'when', 'SettingHit'}
 # A literal that is only a piece of a longer built text is covered when a dictionary key contains the piece: the built
 # text is then translated as a whole through that row (pattern with {0} / {#0}).
 
