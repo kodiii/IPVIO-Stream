@@ -82,3 +82,30 @@ Section 6 applies (visible change): the maintainer must approve the option befor
 - Option A changes the row for every undated playlist (visible, approval needed).
 - Option B depends on the database read finishing; a slow database could show the row later than now.
 - No device or reporter data yet: the cause is **unverified**.
+
+## Implementation (approved in the chat, 13 Dec 2026: option B plus round robin)
+
+Maintainer decision: option B for the database mode, and for undated lists the round robin over the provider categories.
+The maintainer said the playlist type is unknown, so the choice is the one that fits the app best.
+
+**Assumptions (named as the maintainer asked):**
+- The reporter's playlist type is unknown. The rule must work for dated and undated lists, in the database mode and out of it.
+- Round robin applies only when no title has a date, as the maintainer decided for undated lists. Dated lists keep the newest-first order.
+- The "Recently added" page for undated lists keeps its old order (last playlist entries first). So the row and the page can differ for undated lists. Open for the maintainer.
+- Adult titles stay out of the row when parental control keeps them off the home pages (`noAdult`).
+
+**Changed files**
+- `RecentSortLogic.kt`: `homeRowN` (row order: `newestN` with dates, round robin without) and `roundRobin` (pure). `newestN` is unchanged, the database window still uses it.
+- `HomeDb.kt`: `HomeDb.newest(kind, noAdult)` reads the database in the page's order (stored order or `select`, as `BrowseDb.open` for a whole kind); with dates it stops after 40 shown titles, without dates it rounds over all shown titles. `Lists` gets `newM` and `newS`; `lists()` fills them.
+- `HomeScreen.kt`: the row uses `dbLists?.newM` / `newS` (database mode), otherwise the in-memory list through `homeRowN`. The row's "More" action and the tab row pass `db = BrowseDbReq(kind, null)`, as the header tab does.
+- `RecentSortLogicTest.kt`: 5 new tests (11 in total).
+- `docs/BEHAVIOUR-REGISTER.md` B-252, `docs/TESTING.md` T76, `CHANGELOG.md` line, this file, `WORK_STATE.md`.
+
+**Checks**
+- `RecentSortLogicTest` 11/11 run with the Kotlin 2.0.21 compiler from the Gradle install (`kotlinc` not installed; classes compiled with `K2JVMCompiler`).
+- `HomeDb.kt` and `HomeScreen.kt`: no parse errors in a syntax pass; full compile needs the Android SDK (not run).
+- `behaviour-check.sh`: 707 markers, 0 missing.
+- Not run: Gradle, device tests, `protected-check` and `english-check` (see WORK_STATE).
+
+**Test steps** are in B-252 in `docs/BEHAVIOUR-REGISTER.md`.
+
