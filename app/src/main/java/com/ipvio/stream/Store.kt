@@ -590,7 +590,7 @@ object ResumeLog {
         loaded = true
         prefs(c).getString("l", null)?.split('\n')?.filter { it.isNotBlank() }?.let { lines.addAll(it) }
     }
-    /** One log line. New lines are written in English (T-232); lines stored by older versions are German and are still translated (see DictO). */
+    /** One log line. New lines are written in English (T-247); lines stored by older versions are German and are still translated (see DictO). */
     fun display(line: String): String {
         val i = line.indexOf("  ")
         return if (i < 0) Lang.tr(line) else line.substring(0, i) + "  " + Lang.tr(line.substring(i + 2))

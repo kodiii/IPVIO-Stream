@@ -2165,12 +2165,12 @@ Numbered B-070 because B-046 to B-063 are used on the open playlist branches.
 - Test steps (**not device tested**, Fire TV): 1. Play a movie, show the controls: move Left and Right along the whole bar: each button grows and turns white as before, no button is skipped. 2. Play an episode with an intro marker: when "Skip intro" shows, press Up from the bar: the pill takes the cursor and grows a little; OK skips. Down: back on the bar. 3. Near the end of an episode: "Next episode" pill: same check. 4. Live channel: "Channel list" and "TV guide" still open their panels.
 - Status: not device tested. Script check `focus-check.py` 0 findings, 0 known open.
 
-### B-252 Texts without a row are English in the English UI, and a check finds new ones (T-232)
+### B-265 Texts without a row are English in the English UI, and a check finds new ones (T-247)
 
-- Expected: in the English UI no screen shows German text. The 23 texts found for issue #284 (catch-up page, layout hints, Genres & categories hints, end-time hints, "Account" group, "Category" dropdown, "As before (per tab)" and others, see `docs/tasks/T-232-untranslated-texts.md`) show their English rows. The German UI is unchanged. New lines of the "Continue watching" log (Settings > Diagnostics) and the Stalker notes are English in every language; lines stored earlier stay German. Every other language shows its own translation (written by the assistant, not checked by native speakers). `.claude/scripts/untranslated-check.py` reports 0 findings.
-- How: rows in `DictT232.kt`, registered by `loadT232Texts()` in `Lang.kt`; the German key is the text of the code, unchanged.
-- Marker: `loadT232Texts()` in `app/src/main/java/com/ipvio/stream/Lang.kt`
-- Marker: `fun loadT232Texts() {` in `app/src/main/java/com/ipvio/stream/DictT232.kt`
+- Expected: in the English UI no screen shows German text. The 23 texts found for issue #284 (catch-up page, layout hints, Genres & categories hints, end-time hints, "Account" group, "Category" dropdown, "As before (per tab)" and others, see `docs/tasks/T-247-untranslated-texts.md`) show their English rows. The German UI is unchanged. New lines of the "Continue watching" log (Settings > Diagnostics) and the Stalker notes are English in every language; lines stored earlier stay German. Every other language shows its own translation (written by the assistant, not checked by native speakers). `.claude/scripts/untranslated-check.py` reports 0 findings.
+- How: rows in `DictT247.kt`, registered by `loadT247Texts()` in `Lang.kt`; the German key is the text of the code, unchanged.
+- Marker: `loadT247Texts()` in `app/src/main/java/com/ipvio/stream/Lang.kt`
+- Marker: `fun loadT247Texts() {` in `app/src/main/java/com/ipvio/stream/DictT247.kt`
 - Test steps (**not device tested**, Fire TV): set the app language to English and open the screens listed under "Device test" in the task file; none shows German. Switch to German: the texts are as before.
-- Status: not device tested. `DictT232Test` 7/7 and `untranslated-check.py` 0 findings run in the session.
+- Status: not device tested. `DictT247Test` 7/7 and `untranslated-check.py` 0 findings run in the session.
 

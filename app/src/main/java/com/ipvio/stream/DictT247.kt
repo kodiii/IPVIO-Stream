@@ -1,23 +1,23 @@
 package com.ipvio.stream
 
-// T-232 (issue #284): rows for UI texts that had no dictionary row and showed German in the English UI. Found by
+// T-247 (issue #284): rows for UI texts that had no dictionary row and showed German in the English UI. Found by
 // .claude/scripts/untranslated-check.py. Format as in DictT224l: de ¦ en ¦ tr ¦ bs ¦ hr ¦ sr ¦ es ¦ fr ¦ it; the other languages
 // in their own blocks (German key ¦ text). Written by the assistant; not yet checked by native speakers.
 // The German text is the translation key (CLAUDE.md section 5) and is copied unchanged from the code.
 
-/** Registers the rows of T-232 and the columns for the other languages. Called once at app start (see Lang.kt). */
-fun loadT232Texts() {
-    I18nCore.load(DictT232)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("nl"), DictT232Nl)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("ar"), DictT232Ar)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("pl"), DictT232Pl)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("zh"), DictT232Zh)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("pt"), DictT232Pt)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("he"), DictT232He)
-    I18nCore.loadColumn(I18nCore.CODES.indexOf("uk"), DictT232Uk)
+/** Registers the rows of T-247 and the columns for the other languages. Called once at app start (see Lang.kt). */
+fun loadT247Texts() {
+    I18nCore.load(DictT247)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("nl"), DictT247Nl)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("ar"), DictT247Ar)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("pl"), DictT247Pl)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("zh"), DictT247Zh)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("pt"), DictT247Pt)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("he"), DictT247He)
+    I18nCore.loadColumn(I18nCore.CODES.indexOf("uk"), DictT247Uk)
 }
 
-val DictT232 = """
+val DictT247 = """
 Sendungen nachträglich ansehen¦Watch shows after they aired¦Yayınlanan programları sonradan izle¦Gledaj emisije nakon emitiranja¦Gledaj emisije nakon emitiranja¦Gledaj emisije nakon emitovanja¦Ver programas después de su emisión¦Regarder les émissions après leur diffusion¦Guarda i programmi dopo la messa in onda
 Sender mit Archiv¦channels with archive¦arşivli kanal¦kanala s arhivom¦kanala s arhivom¦kanala sa arhivom¦canales con archivo¦chaînes avec archives¦canali con archivio
 Kein Sender mit Archiv¦No channel with archive¦Arşivli kanal yok¦Nema kanala s arhivom¦Nema kanala s arhivom¦Nema kanala sa arhivom¦Ningún canal con archivo¦Aucune chaîne avec archives¦Nessun canale con archivio
@@ -43,7 +43,7 @@ Antwort ungültig¦Invalid response¦Geçersiz yanıt¦Neispravan odgovor¦Neisp
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦The portal returned no channels ({0}). Check the MAC address and subscription with your provider.¦Portal hiç kanal vermedi ({0}). MAC adresini ve aboneliği sağlayıcında kontrol et.¦Portal nije dao nijedan kanal ({0}). Provjeri MAC adresu i pretplatu kod provajdera.¦Portal nije dao nijedan kanal ({0}). Provjeri MAC adresu i pretplatu kod pružatelja.¦Portal nije dao nijedan kanal ({0}). Proveri MAC adresu i pretplatu kod provajdera.¦El portal no devolvió canales ({0}). Comprueba la dirección MAC y la suscripción con tu proveedor.¦Le portail n’a renvoyé aucune chaîne ({0}). Vérifie l’adresse MAC et l’abonnement auprès du fournisseur.¦Il portale non ha restituito canali ({0}). Controlla indirizzo MAC e abbonamento presso il fornitore.
 """
 
-val DictT232Nl = """
+val DictT247Nl = """
 Sendungen nachträglich ansehen¦Programma's achteraf bekijken
 Sender mit Archiv¦zenders met archief
 Kein Sender mit Archiv¦Geen zender met archief
@@ -69,7 +69,7 @@ Antwort ungültig¦Ongeldig antwoord
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦Het portaal heeft geen zenders geleverd ({0}). Controleer MAC-adres en abonnement bij de aanbieder.
 """
 
-val DictT232Ar = """
+val DictT247Ar = """
 Sendungen nachträglich ansehen¦شاهد البرامج بعد بثها
 Sender mit Archiv¦قنوات بأرشيف
 Kein Sender mit Archiv¦لا توجد قناة بأرشيف
@@ -95,7 +95,7 @@ Antwort ungültig¦رد غير صالح
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦لم تقدم البوابة أي قنوات ({0}). تحقق من عنوان MAC والاشتراك لدى مزود الخدمة.
 """
 
-val DictT232Pl = """
+val DictT247Pl = """
 Sendungen nachträglich ansehen¦Oglądaj programy po emisji
 Sender mit Archiv¦kanałów z archiwum
 Kein Sender mit Archiv¦Brak kanałów z archiwum
@@ -121,7 +121,7 @@ Antwort ungültig¦Nieprawidłowa odpowiedź
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦Portal nie zwrócił kanałów ({0}). Sprawdź adres MAC i subskrypcję u dostawcy.
 """
 
-val DictT232Zh = """
+val DictT247Zh = """
 Sendungen nachträglich ansehen¦节目播出后补看
 Sender mit Archiv¦个带存档的频道
 Kein Sender mit Archiv¦没有带存档的频道
@@ -147,7 +147,7 @@ Antwort ungültig¦响应无效
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦门户未返回频道（{0}），请向服务商核对 MAC 地址和订阅状态。
 """
 
-val DictT232Pt = """
+val DictT247Pt = """
 Sendungen nachträglich ansehen¦Assistir a programas depois da exibição
 Sender mit Archiv¦canais com arquivo
 Kein Sender mit Archiv¦Nenhum canal com arquivo
@@ -173,7 +173,7 @@ Antwort ungültig¦Resposta inválida
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦O portal não retornou canais ({0}). Verifique o endereço MAC e a assinatura com o provedor.
 """
 
-val DictT232He = """
+val DictT247He = """
 Sendungen nachträglich ansehen¦צפייה בתוכניות לאחר שידורן
 Sender mit Archiv¦ערוצים עם ארכיון
 Kein Sender mit Archiv¦אין ערוץ עם ארכיון
@@ -199,7 +199,7 @@ Antwort ungültig¦תגובה לא תקינה
 Das Portal hat keine Sender geliefert ({0}). MAC-Adresse und Abo beim Anbieter prüfen.¦הפורטל לא החזיר ערוצים ({0}). בדוק את כתובת ה-MAC והמנוי מול הספק.
 """
 
-val DictT232Uk = """
+val DictT247Uk = """
 Sendungen nachträglich ansehen¦Дивись програми після ефіру
 Sender mit Archiv¦каналів з архівом
 Kein Sender mit Archiv¦Немає каналів з архівом

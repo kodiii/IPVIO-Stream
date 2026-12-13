@@ -1,4 +1,4 @@
-# T-232 – UI texts without an English row, and a check that finds them (issue #284)
+# T-247 – UI texts without an English row, and a check that finds them (issue #284)
 
 Branch `claude/issue-284-untranslated`. Status: implemented and translated; device test open. Q1 to Q3 decided and done (13 Dec 2026: logs and diagnostics are English too).
 
@@ -27,7 +27,7 @@ allow-list (`.claude/scripts/untranslated-allow.txt`, each with its reason). Aft
 
 ## Findings
 
-Each text below was checked in the code; the English column is the new row in `DictT232.kt`.
+Each text below was checked in the code; the English column is the new row in `DictT247.kt`.
 
 | # | Where | English text now shown | What was wrong |
 |---|---|---|---|
@@ -64,12 +64,12 @@ choice, loading dialog, Google Drive backup, resume button, "Because you watched
 
 | File | Change |
 |---|---|
-| `DictT232.kt` (new) | 23 rows `German key ¦ English ¦ tr ¦ bs ¦ hr ¦ sr ¦ es ¦ fr ¦ it` plus column blocks for nl, ar, pl, zh, pt, he, uk (pattern of `DictT224l.kt`), `loadT232Texts()`. Keys copied unchanged from the code. |
-| `Lang.kt` | one line: `loadT232Texts()` after `loadT224lTexts()` |
+| `DictT247.kt` (new) | 23 rows `German key ¦ English ¦ tr ¦ bs ¦ hr ¦ sr ¦ es ¦ fr ¦ it` plus column blocks for nl, ar, pl, zh, pt, he, uk (pattern of `DictT224l.kt`), `loadT247Texts()`. Keys copied unchanged from the code. |
+| `Lang.kt` | one line: `loadT247Texts()` after `loadT224lTexts()` |
 | `.claude/scripts/untranslated-check.py` (new) | the check; exit 1 on a finding. `--all` shows allow-listed entries, `--list` prints plain lines |
 | `.claude/scripts/untranslated-allow.txt` (new) | allow-list with a reason per line |
-| `DictT232Test.kt` (new) | 7 JVM tests: nine columns per main row, column blocks match the keys, unique keys, no German letters in the English column, placeholders equal in every language, long texts are no English copies, lookup in English / Dutch / German |
-| docs | this file, register B-252, TESTING T76, CHANGELOG, WORK_STATE |
+| `DictT247Test.kt` (new) | 7 JVM tests: nine columns per main row, column blocks match the keys, unique keys, no German letters in the English column, placeholders equal in every language, long texts are no English copies, lookup in English / Dutch / German |
+| docs | this file, register B-265, TESTING T88, CHANGELOG, WORK_STATE |
 
 No key, no code text, no stored value changed. `english-check.sh` was not reused for this: it only scans added lines for German
 words and cannot tell whether a row exists.
@@ -83,7 +83,7 @@ words and cannot tell whether a row exists.
 ## Risks and limits
 
 - The check finds German by word list; German text without a listed word is not found. It reads rows statically: a text that is built from several parts and translated by one pattern row is judged by its pieces, so a piece that happens to appear in an unrelated row is missed.
-- Translated on 13 Dec 2026 into all 14 other languages (Turkish, Bosnian, Croatian, Serbian, Spanish, French, Italian, Dutch, Arabic, Polish, Chinese, Portuguese, Hebrew, Ukrainian). Written by the assistant, **not checked by native speakers**. Terms follow the existing rows ("Up", "Down", "Shown", "Hidden", playlist, Genres & categories, the portal error). The pre-release check section 2 does not list any T-232 text.
+- Translated on 13 Dec 2026 into all 14 other languages (Turkish, Bosnian, Croatian, Serbian, Spanish, French, Italian, Dutch, Arabic, Polish, Chinese, Portuguese, Hebrew, Ukrainian). Written by the assistant, **not checked by native speakers**. Terms follow the existing rows ("Up", "Down", "Shown", "Hidden", playlist, Genres & categories, the portal error). The pre-release check section 2 does not list any T-247 text.
 - Not run in CI: a CI step needs the maintainer's approval (CLAUDE.md sections 6 and 12). Proposal: add `python3 .claude/scripts/untranslated-check.py` to `build.yml` as a non-blocking warning first.
 
 ## Follow-up: logs and diagnostics in English (maintainer, 13 Dec 2026)
@@ -93,7 +93,7 @@ The three open questions were answered: logs and diagnostic texts must be Englis
 | Place | Change |
 |---|---|
 | `StalkerApi.kt` notes ("no connection", "no valid response") | now English at the source; they feed the diagnostics log and the bracket in the "no channels" error. Nothing compares them with the old text (checked) |
-| `DictT232.kt` | row for the "no channels" error with the reason in brackets (`({0})`), so the message with an appended note is translated; row for the SubDL error "Invalid response" (shown in the subtitle search, `SubSearchLogic.kt:125`) |
+| `DictT247.kt` | row for the "no channels" error with the reason in brackets (`({0})`), so the message with an appended note is translated; row for the SubDL error "Invalid response" (shown in the subtitle search, `SubSearchLogic.kt:125`) |
 | `Store.kt` resume log | new lines are written in English ("saved", "finished", "skipped", "Resume #...: entry ... plays ..."). Lines stored by older versions stay German in the stored list and are still translated by `ResumeLog.display` through the old rows; they age out (the log keeps 25 lines) |
 | `untranslated-check.py` | no longer skips `Log.*` calls, so German log text is reported too; scan of all `Log`, `Diag.note`, `trace.add` and `ResumeLog.add` calls: no German left |
 
@@ -101,7 +101,7 @@ Not changed: the keys of the existing rows for the old log lines (kept so old st
 
 ## Test results
 
-- `DictT232Test` 7/7 (also the portal error with a bracket and "Invalid response") (kotlinc 2.0.21 from the Gradle distribution, with `I18nCore.kt` and `DictT232.kt`, JUnit 4.13.2).
+- `DictT247Test` 7/7 (also the portal error with a bracket and "Invalid response") (kotlinc 2.0.21 from the Gradle distribution, with `I18nCore.kt` and `DictT247.kt`, JUnit 4.13.2).
 - `untranslated-check.py`: tree 0 findings, 14 allow-listed; a test file with a new German `Text(...)` literal: 1 finding, exit 1; German first argument of `t("de", "en")` skipped.
 - `behaviour-check.sh`: 705 markers, 0 missing. `protected-check.sh origin/dev`: no change in protected identifiers. `ui-check.sh`: 0 over baseline. `english-check.sh origin/dev`: no German in added lines.
 - Not run: Gradle, compile of `Lang.kt`, `Store.kt` and `StalkerApi.kt` (string changes only), device.

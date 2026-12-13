@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Finds German-looking string literals in the app code (outside Dict*.kt) that the dictionaries do not translate
-# into English (issue #284, T-232). The German text is the translation key (CLAUDE.md section 5): a text without a
+# into English (issue #284, T-247). The German text is the translation key (CLAUDE.md section 5): a text without a
 # dictionary row is shown as written, so it is German in the English UI.
 # Read only. Exit 0 = no finding outside the allow-list, 1 = findings, 2 = setup error.
 #
@@ -84,7 +84,7 @@ def load_rows():
     return exact, pats
 
 EXACT, PATS = load_rows()
-# Calls whose string arguments are not shown text: parsing, matching, preferences, search keywords (T-232).
+# Calls whose string arguments are not shown text: parsing, matching, preferences, search keywords (T-247).
 SKIP_CALLS = {'replace', 'Regex', 'rx', 'mapOf', 'getInt', 'putInt', 'getString', 'putString', 'getBoolean', 'putBoolean',
               'equals', 'startsWith', 'endsWith', 'contains', 'indexOf', 'if', 'when', 'SettingHit'}
 # A literal that is only a piece of a longer built text is covered when a dictionary key contains the piece: the built
