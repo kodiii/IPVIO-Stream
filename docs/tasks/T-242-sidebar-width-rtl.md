@@ -1,4 +1,4 @@
-# T-232 – Sidebar width in Arabic and Hebrew (issue #331)
+# T-242 – Sidebar width in Arabic and Hebrew (issue #331)
 
 Goal: with the app language set to Arabic, the open sidebar is no wider than its entries need, the same as in English.
 Issue: emrodev/ipvio-stream #331 "Sidebar Still Too Wide in Arabic (RTL Layout)". Follow-up of T-209 (issue #283).
@@ -27,17 +27,17 @@ German keys, so their width does not change (no visible change for existing Engl
 | `app/src/main/java/com/ipvio/stream/Sidebar.kt` | measures the labels returned by `labelsToMeasure`, `Lang.tr` applied for RTL; the `remember` key includes the language code |
 | `app/src/test/java/com/ipvio/stream/SidebarWidthLogicTest.kt` | 3 new tests: RTL codes, RTL measures translated labels, other languages keep the keys |
 | `CHANGELOG.md` | line under Unreleased |
-| `docs/BEHAVIOUR-REGISTER.md` | B-252 |
-| `docs/TESTING.md` | T76 |
+| `docs/BEHAVIOUR-REGISTER.md` | B-260 |
+| `docs/TESTING.md` | T82 |
 | `docs/tasks/WORK_STATE.md` | handoff update |
 
 ## Acceptance criteria
 
 1. JVM test `SidebarWidthLogicTest` passes (7 tests).
-2. behaviour-check: 0 missing markers (B-252 included).
+2. behaviour-check: 0 missing markers (B-260 included).
 3. ui-check: no new colour or radius (no UI tokens touched).
 4. English and German: `Sidebar.kt` measures the same keys as before.
-5. Device (maintainer): Arabic and Hebrew sidebar narrower, labels fully visible; English and German unchanged. Steps in B-252.
+5. Device (maintainer): Arabic and Hebrew sidebar narrower, labels fully visible; English and German unchanged. Steps in B-260.
 
 ## Risks
 
@@ -59,4 +59,4 @@ German keys, so their width does not change (no visible change for existing Engl
 
 ## Status
 
-Implemented, not compiled, not device tested. Waiting for the maintainer's device test (B-252).
+Implemented, not compiled, not device tested. Waiting for the maintainer's device test (B-260).
