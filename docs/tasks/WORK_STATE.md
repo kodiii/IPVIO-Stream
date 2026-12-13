@@ -1,8 +1,8 @@
 ## UPDATE 2026-12-12 - T-232 UI texts without an English row, and a check (issue #284, branch claude/issue-284-untranslated)
 
-- From `dev` (72576b3). The two labels of the issue already had rows (T-181). New `untranslated-check.py` (+ allow-list) found 35 candidates, 21 need a row: added in `DictT232.kt` (English only; other languages fall back to English), registered in `Lang.kt`. 14 allow-listed (proper names, character lists, code strings). Register B-252, TESTING T76, CHANGELOG, task file `docs/tasks/T-232-untranslated-texts.md` (findings table).
+- From `dev` (72576b3). The two labels of the issue already had rows (T-181). New `untranslated-check.py` (+ allow-list) found 35 candidates, 21 need a row: added in `DictT232.kt` (English first; translated into the other languages on 13 Dec 2026), registered in `Lang.kt`. 14 allow-listed (proper names, character lists, code strings). Register B-252, TESTING T76, CHANGELOG, task file `docs/tasks/T-232-untranslated-texts.md` (findings table).
 - Checks: `DictT232Test` 5/5 (kotlinc 2.0.21); check script 0 findings; behaviour-check 705 markers, 0 missing; protected-check no change; ui-check 0 over baseline; english-check clean. Not run: Gradle, device.
-- Q1 to Q3 done on 13 Dec 2026 (maintainer: logs English too): Stalker notes and resume log lines English at the source, rows for the portal error with a reason and for the subtitle error. Open: translations of the 21 rows into the other languages; CI step for the check (needs approval); device test of B-252.
+- Q1 to Q3 done on 13 Dec 2026 (maintainer: logs English too): Stalker notes and resume log lines English at the source, rows for the portal error with a reason and for the subtitle error. Translations into the 14 other languages added on 13 Dec 2026 (`DictT232Test` 7/7; not checked by native speakers). Open: CI step for the check (needs approval); device test of B-252.
 - Next free: T-233, B-253, TESTING T77.
 
 ## UPDATE 2026-12-11 - T-231 Player buttons zoom inside their focus node (branch claude/wonderful-tesla-y5i03c, PR #341)
